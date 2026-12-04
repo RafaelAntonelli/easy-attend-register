@@ -22,6 +22,7 @@ export type Database = {
           lembretes_aula: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           aluno_id: string
           ativo?: boolean
@@ -89,6 +90,7 @@ export type Database = {
           telefone: string | null
           telefone2: string | null
         }
+        ComputedFields: never
         Insert: {
           atestado_data?: string | null
           atestado_entregue?: boolean
@@ -171,6 +173,7 @@ export type Database = {
           texto: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aluno_id: string
           autor_id?: string | null
@@ -210,6 +213,7 @@ export type Database = {
           turma_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           autor_id?: string | null
           autor_nome?: string | null
@@ -253,6 +257,7 @@ export type Database = {
           solicitado_em: string | null
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           aluno_id?: string | null
           aluno_solicitado_id?: string | null
@@ -311,6 +316,7 @@ export type Database = {
           titulo: string
           turma_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agendado_para?: string | null
           aluno_id: string
@@ -374,6 +380,7 @@ export type Database = {
           ultimo_status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -409,7 +416,7 @@ export type Database = {
           enviados: number
           executado_por: string | null
           executado_por_nome: string | null
-          falhas: Json
+          falhas: NonNullable<Json>
           id: string
           iniciado_em: string
           origem: string
@@ -420,13 +427,14 @@ export type Database = {
           status: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           concluido_em?: string | null
           created_at?: string
           enviados?: number
           executado_por?: string | null
           executado_por_nome?: string | null
-          falhas?: Json
+          falhas?: NonNullable<Json>
           id?: string
           iniciado_em?: string
           origem?: string
@@ -443,7 +451,7 @@ export type Database = {
           enviados?: number
           executado_por?: string | null
           executado_por_nome?: string | null
-          falhas?: Json
+          falhas?: NonNullable<Json>
           id?: string
           iniciado_em?: string
           origem?: string
@@ -464,6 +472,7 @@ export type Database = {
           id: boolean
           minutos: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           atualizado_em?: string
@@ -487,6 +496,7 @@ export type Database = {
           updated_at: string
           valor: string
         }
+        ComputedFields: never
         Insert: {
           chave: string
           created_at?: string
@@ -507,6 +517,7 @@ export type Database = {
           token_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           expires_at: string
           token_hash: string
@@ -529,6 +540,7 @@ export type Database = {
           motivo: string
           turma_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           criado_por?: string | null
@@ -572,6 +584,7 @@ export type Database = {
           telefone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -610,6 +623,7 @@ export type Database = {
           label: string
           ordem: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dias?: string[]
@@ -629,16 +643,17 @@ export type Database = {
       historico_alunos: {
         Row: {
           acao: string
-          alteracoes: Json
+          alteracoes: NonNullable<Json>
           aluno_id: string
           autor_id: string | null
           autor_nome: string | null
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           acao: string
-          alteracoes?: Json
+          alteracoes?: NonNullable<Json>
           aluno_id: string
           autor_id?: string | null
           autor_nome?: string | null
@@ -647,7 +662,7 @@ export type Database = {
         }
         Update: {
           acao?: string
-          alteracoes?: Json
+          alteracoes?: NonNullable<Json>
           aluno_id?: string
           autor_id?: string | null
           autor_nome?: string | null
@@ -671,6 +686,7 @@ export type Database = {
           id: string
           ordem: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           horario: string
@@ -692,6 +708,7 @@ export type Database = {
           token: string
           ultima_execucao: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: boolean
@@ -719,6 +736,7 @@ export type Database = {
           registrado_por: string | null
           registrado_por_nome: string | null
         }
+        ComputedFields: never
         Insert: {
           aluno_id: string
           atestado_path?: string | null
@@ -767,6 +785,7 @@ export type Database = {
           turma_id: string
           valor_mensal: number
         }
+        ComputedFields: never
         Insert: {
           aluno_id: string
           created_at?: string
@@ -816,6 +835,7 @@ export type Database = {
           chave: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           chave: string
@@ -834,6 +854,7 @@ export type Database = {
           janela: string
           tentativas: number
         }
+        ComputedFields: never
         Insert: {
           chave: string
           janela?: string
@@ -861,6 +882,7 @@ export type Database = {
           status: string
           turma_id: string | null
         }
+        ComputedFields: never
         Insert: {
           aluno_id: string
           created_at?: string
@@ -913,6 +935,7 @@ export type Database = {
           turma_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -944,6 +967,7 @@ export type Database = {
           nome: string | null
           telefone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -971,6 +995,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           aluno_id: string
           aparelho_id: string
@@ -1013,6 +1038,7 @@ export type Database = {
           detalhe: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           acao: string
           autor_id?: string | null
@@ -1044,6 +1070,7 @@ export type Database = {
           professor: string | null
           turno: string | null
         }
+        ComputedFields: never
         Insert: {
           ativa?: boolean
           capacidade?: number
@@ -1077,6 +1104,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1110,7 +1138,10 @@ export type Database = {
       }
       calc_turno: { Args: { _horario: string }; Returns: string }
       cancelar_disparo_aviso: { Args: { _envio: string }; Returns: undefined }
-      consultar_portal_aluno: { Args: never; Returns: Json }
+      consultar_portal_aluno: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       consumir_limite_portal: {
         Args: { _chave: string; _max: number }
         Returns: boolean
@@ -1128,9 +1159,18 @@ export type Database = {
         Returns: undefined
       }
       disparar_aviso_agendado: { Args: { _envio: string }; Returns: undefined }
-      disparar_avisos_atestado: { Args: never; Returns: undefined }
-      disparar_backup_semanal: { Args: never; Returns: undefined }
-      disparar_lembretes_aulas: { Args: never; Returns: undefined }
+      disparar_avisos_atestado: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      disparar_backup_semanal: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      disparar_lembretes_aulas: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       envios_avisos: {
         Args: { _limite?: number }
         Returns: {
@@ -1147,7 +1187,7 @@ export type Database = {
         }[]
       }
       equipe_acessos: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           id: string
@@ -1169,9 +1209,18 @@ export type Database = {
             Returns: boolean
           }
       foto_do_proprio_aluno: { Args: { _path: string }; Returns: boolean }
-      frequencia_portal_aluno: { Args: never; Returns: Json }
-      gerar_codigo_matricula: { Args: never; Returns: string }
-      gerar_lembretes_aulas: { Args: never; Returns: undefined }
+      frequencia_portal_aluno: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      gerar_codigo_matricula: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      gerar_lembretes_aulas: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1184,11 +1233,14 @@ export type Database = {
         Args: { _agora: string; _dias: string[]; _horario: string }
         Returns: number
       }
-      lembretes_portal: { Args: never; Returns: Json }
+      lembretes_portal: { Args: Record<PropertyKey, never>; Returns: Json }
       marcar_aviso_lido: { Args: { _id: string }; Returns: undefined }
-      marcar_faltas_automaticas: { Args: never; Returns: number }
-      nome_autor_atual: { Args: never; Returns: string }
-      perfil_portal_aluno: { Args: never; Returns: Json }
+      marcar_faltas_automaticas: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      nome_autor_atual: { Args: Record<PropertyKey, never>; Returns: string }
+      perfil_portal_aluno: { Args: Record<PropertyKey, never>; Returns: Json }
       pode: { Args: { _chave: string; _user_id: string }; Returns: boolean }
       reservar_push_aviso_agendado: {
         Args: { _envio: string }
@@ -1199,14 +1251,17 @@ export type Database = {
         }[]
       }
       reservar_push_lembretes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           aluno_id: string
           mensagem: string
           titulo: string
         }[]
       }
-      sincronizar_falta_automatica: { Args: never; Returns: undefined }
+      sincronizar_falta_automatica: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "professor"

@@ -169,6 +169,13 @@
       "when": 1794908225053,
       "tag": "0023_registro_acoes_e_aviso_atestado",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796375049059,
+      "tag": "0024_licenca_unica_em_aberto",
+      "breakpoints": true
     }
   ]
 }

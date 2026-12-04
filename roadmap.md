@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Licença médica: permitir apenas uma em aberto por aluno, preservando o histórico; bloquear cliques duplicados e validar.
+- [ ] Corrigir licenças em aberto duplicadas: encerrar anteriores e manter a mais recente sem apagar histórico.
+
 - [x] Gerar prompt das últimas alterações de abertura offline para o App Esporte 360.
 
 - [x] Implementar abertura offline, listas por conta, chamadas persistentes e envio ao reconectar — 28 testes passaram; avisos de conexão conferidos no computador/celular; nenhum cadastro real alterado.

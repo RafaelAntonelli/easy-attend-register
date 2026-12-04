@@ -1,9 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { licencaEmVigor, retornoPendente, type Licenca } from "./licenca";
+import { iniciarRegistroLicenca, podeRegistrarLicenca, licencaEmVigor, retornoPendente, type Licenca } from "./licenca";
 
 const base: Licenca = { id: "1", aluno_id: "a", data_inicio: "2026-10-01", data_retorno: "2026-11-01", motivo: null, encerrada_em: null };
 
 describe("licença médica", () => {
+  it("permite apenas uma licença em aberto, mesmo após a data prevista de retorno", () => {
+    expect(podeRegistrarLicenca(null)).toBe(true);
+    expect(podeRegistrarLicenca(base)).toBe(false);
+    expect(retornoPendente(base, "2026-12-04")).toBe(true);
+    const trava = { current: false };
+    expect(iniciarRegistroLicenca(trava, base)).toBe(false);
+    expect(trava.current).toBe(false);
+  });
+  it("permite novo afastamento depois de encerrar a licença anterior", () => {
+    expect(podeRegistrarLicenca({ ...base, encerrada_em: "2026-11-01T10:00:00Z" })).toBe(true);
+  });
+  it("não envia dois registros por cliques consecutivos", () => {
+    const trava = { current: false };
+    expect(iniciarRegistroLicenca(trava, null)).toBe(true);
+    expect(iniciarRegistroLicenca(trava, null)).toBe(false);
+    trava.current = false;
+    expect(iniciarRegistroLicenca(trava, null)).toBe(true);
+  });
   it("vigora entre o início e a véspera do retorno", () => {
     expect(licencaEmVigor(base, "2026-10-01")).toBe(true);
     expect(licencaEmVigor(base, "2026-10-31")).toBe(true);

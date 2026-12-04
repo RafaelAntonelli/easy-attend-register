@@ -10,6 +10,18 @@ export type Licenca = {
   encerrada_em: string | null;
 };
 
+/** Limite por aluno: uma licença em aberto; encerradas não impedem novo afastamento. */
+export function podeRegistrarLicenca(licenca: Pick<Licenca, "encerrada_em"> | null) {
+  return licenca === null || licenca.encerrada_em !== null;
+}
+
+/** Trava síncrona: protege inclusive dois cliques antes da próxima renderização. */
+export function iniciarRegistroLicenca(trava: { current: boolean }, licenca: Pick<Licenca, "encerrada_em"> | null) {
+  if (trava.current || !podeRegistrarLicenca(licenca)) return false;
+  trava.current = true;
+  return true;
+}
+
 /** Licença em vigor na data (inclui o dia de início, exclui o dia do retorno). */
 export function licencaEmVigor(l: Licenca, data: string) {
   return !l.encerrada_em && l.data_inicio <= data && data < l.data_retorno;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { UserRound, Phone, GraduationCap, Pencil, IdCard, Download, FileCheck2 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -19,7 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { dataBR, hojeISO, type Licenca } from "@/lib/licenca";
+import { dataBR, hojeISO, iniciarRegistroLicenca, type Licenca } from "@/lib/licenca";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 type Anotacao = {
@@ -112,6 +112,8 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
   const [licRetorno, setLicRetorno] = useState("");
   const [licFoto, setLicFoto] = useState<File | null>(null);
   const [salvandoLic, setSalvandoLic] = useState(false);
+  const [carregandoLic, setCarregandoLic] = useState(true);
+  const travaRegistroLic = useRef(false);
   const [licFotoUrl, setLicFotoUrl] = useState<string | null>(null);
   const [licMotivo, setLicMotivo] = useState("");
   const [licFormAberto, setLicFormAberto] = useState(false);
@@ -179,15 +181,21 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
   }
 
   async function carregarLicenca(id: string) {
-    const { data } = await supabase
+    setCarregandoLic(true);
+    const { data, error } = await supabase
       .from("licencas_medicas")
       .select("id,aluno_id,data_inicio,data_retorno,motivo,encerrada_em,atestado_path")
       .eq("aluno_id", id)
       .is("encerrada_em", null)
       .order("created_at", { ascending: false })
       .limit(1);
+    if (error) {
+      toast.error("Não foi possível consultar a licença médica. Reabra o perfil para tentar novamente.");
+      return;
+    }
     const l = ((data ?? [])[0] as Licenca | undefined) ?? null;
     setLicencaAberta(l);
+    setCarregandoLic(false);
     setLicInicio(hojeISO());
     setLicRetorno(l?.data_retorno ?? "");
     setLicMotivo("");
@@ -208,8 +216,9 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
   }
 
   async function registrarLicenca(): Promise<boolean> {
-    if (!aluno || salvandoLic) return false;
+    if (!aluno || salvandoLic || carregandoLic) return false;
     if (licRetorno <= licInicio) { toast.error("O retorno deve ser depois do início."); return false; }
+    if (!iniciarRegistroLicenca(travaRegistroLic, licencaAberta)) return false;
     const nome = (user?.user_metadata as { nome?: string } | undefined)?.nome || user?.email || null;
     setSalvandoLic(true);
     try {
@@ -224,6 +233,12 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
         registrado_por_nome: nome,
         atestado_path,
       }).select("id,aluno_id,data_inicio,data_retorno,motivo,encerrada_em,atestado_path").single();
+      if (error?.code === "23505") {
+        toast.error("Este aluno já tem uma licença em aberto. Prorrogue a existente ou confirme o retorno antes de registrar outra.");
+        setLicFormAberto(false);
+        await carregarLicenca(aluno.id);
+        return false;
+      }
       if (error) throw error;
       toast.success("Licença médica registrada.");
       aplicarLicenca(data as Licenca);
@@ -233,6 +248,7 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
       toast.error(e instanceof Error ? e.message : "Falha ao registrar a licença");
       return false;
     } finally {
+      travaRegistroLic.current = false;
       setSalvandoLic(false);
     }
   }
@@ -276,6 +292,10 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
     setNomesUsuarios({});
     setAnotacoes([]);
     setNovaAnotacao("");
+
+    setLicencaAberta(null);
+    setCarregandoLic(true);
+    setLicFormAberto(false);
 
     async function carregar() {
       const { data: a, error } = await supabase.from("alunos").select("*").eq("id", idSelecionado).maybeSingle();
@@ -490,7 +510,7 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
                   </div>
                 </>
               ) : !licFormAberto ? (
-                <Button size="sm" variant="outline" onClick={() => { setLicInicio(licInicio || hojeISO()); setLicFormAberto(true); }}>
+                <Button size="sm" variant="outline" disabled={carregandoLic || salvandoLic} onClick={() => { setLicInicio(licInicio || hojeISO()); setLicFormAberto(true); }}>
                   Registrar Licença Médica
                 </Button>
               ) : (
@@ -537,7 +557,7 @@ export function PerfilAluno({ alunoId, onFechar, onEditar, onCracha, onBaixar }:
                     <Input type="file" accept="image/*,application/pdf" className="h-9" onChange={(e) => setLicFoto(e.target.files?.[0] ?? null)} />
                   </div>
                   <div className="flex gap-2">
-                    <Button size="sm" disabled={!licInicio || !licRetorno || salvandoLic} onClick={() => void registrarLicenca().then((ok) => { if (ok) setLicFormAberto(false); })}>
+                    <Button size="sm" disabled={!licInicio || !licRetorno || salvandoLic || carregandoLic} onClick={() => void registrarLicenca().then((ok) => { if (ok) setLicFormAberto(false); })}>
                       {salvandoLic ? "Registrando..." : "Confirmar"}
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => { setLicFormAberto(false); setLicFoto(null); }}>

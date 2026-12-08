@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Licença médica: permitir apenas uma em aberto por aluno, preservando o histórico; bloquear cliques duplicados e validar.
-- [ ] Corrigir licenças em aberto duplicadas: encerrar anteriores e manter a mais recente sem apagar histórico.
+- [x] Licença médica: uma em aberto por aluno; cliques duplicados bloqueados; seis testes e registro/retorno/nova licença/reabertura validados com aluno temporário removido.
+- [x] Corrigir licenças em aberto duplicadas: duas anteriores encerradas em um aluno; mantida a mais recente, histórico e anexos preservados; nenhuma duplicação em aberto restante.
 
 - [x] Gerar prompt das últimas alterações de abertura offline para o App Esporte 360.
 
